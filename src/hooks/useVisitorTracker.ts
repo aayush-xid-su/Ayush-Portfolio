@@ -43,26 +43,33 @@ export const useVisitorTracker = () => {
         } catch {}
       }
 
+      const escapeHtml = (unsafe: string) => {
+        return (unsafe || '')
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      };
+
       const message = `
-🚀 **New Portfolio Visit**
+🚀 <b>New Portfolio Visit</b>
 
-📅 **Time**: ${data.timestamp}
-🌐 **URL**: ${data.url}
-🔗 **Referrer**: ${data.referrer}
+📅 <b>Time</b>: ${escapeHtml(data.timestamp)}
+🌐 <b>URL</b>: ${escapeHtml(data.url)}
+🔗 <b>Referrer</b>: ${escapeHtml(data.referrer)}
 
-🖥️ **Device**: ${data.platform}
-🌍 **Browser**: ${data.userAgent}
-🗣️ **Language**: ${data.language}
-🕒 **Timezone**: ${data.timezone}
-📱 **Screen**: ${data.screen}
+🖥️ <b>Device</b>: ${escapeHtml(data.platform)}
+🌍 <b>Browser</b>: ${escapeHtml(data.userAgent)}
+🗣️ <b>Language</b>: ${escapeHtml(data.language)}
+🕒 <b>Timezone</b>: ${escapeHtml(data.timezone)}
+📱 <b>Screen</b>: ${escapeHtml(data.screen)}
 
-📍 **IP**: ${data.ip || "N/A"}
-🏙️ **City**: ${data.city || "N/A"}, ${data.region || ""}
-🇺🇳 **Country**: ${data.country || "N/A"}
-🏢 **ISP**: ${data.isp || "N/A"}
-🗺️ **Coordinates**: ${data.latitude ? `${data.latitude}, ${data.longitude}` : "N/A"}
-🏫 **Org**: ${data.org || "N/A"}
-🔢 **ASN**: ${data.asn || "N/A"}
+📍 <b>IP</b>: ${escapeHtml(data.ip || "N/A")}
+🏙️ <b>City</b>: ${escapeHtml(data.city || "N/A")}, ${escapeHtml(data.region || "")}
+🇺🇳 <b>Country</b>: ${escapeHtml(data.country || "N/A")}
+🏢 <b>ISP</b>: ${escapeHtml(data.isp || "N/A")}
+🗺️ <b>Coordinates</b>: ${escapeHtml(data.latitude ? `${data.latitude}, ${data.longitude}` : "N/A")}
+🏫 <b>Org</b>: ${escapeHtml(data.org || "N/A")}
+🔢 <b>ASN</b>: ${escapeHtml(data.asn || "N/A")}
       `.trim();
 
       // Send to Vercel API Proxy (Token is hidden)
