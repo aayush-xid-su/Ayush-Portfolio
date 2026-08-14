@@ -9,7 +9,7 @@ export default function EducationInternship() {
     {
       period: "2026 - Continue",
       degree: "Master of Computer Applications (MCA)",
-      institution: "Not Decided",
+      institution: "Centurion University of Technology & Management (CUTM)",
       description: "Post-graduate program specializing in Cybersecurity.",
       milestones: [
         "Projected course concentration in Advanced Enterprise Network designs and Secure DevSecOps",
